@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 文化史比較表で完璧マスター！</title>
+    <!-- Tailwind CSS CDNを読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Interフォントを使用（日本語も綺麗に見えます） -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f7ffec; /* 勉強しやすい淡い緑 */
+        }
+        .tab-button {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .tab-button.active {
+            background-color: #ffffff !important;
+            color: #1f2937;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+            border-bottom-color: #f7f3f1;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1), 0 -2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .card-header-momoyama { background-color: #ffb84d; }
+        .card-header-edo { background-color: #79a6d2; }
+        .card-header-kasei { background-color: #e56a7f; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* 比較表のスタイル */
+        .compare-table th {
+            background-color: #4CAF50; /* 緑のヘッダー */
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .compare-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            line-height: 1.8; /* 行間をさらに広げて読みやすく */
+        }
+        /* キーワードの強調スタイル */
+        .keyword-red {
+            font-weight: 900; /* 極太 */
+            color: #dc2626; /* 純粋な赤 */
+        }
+        .keyword-blue {
+            font-weight: 800; /* 太字 */
+            color: #1d4ed8; /* 濃い青 */
+        }
+        /* 歴史的背景カードのスタイル */
+        .history-card {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .history-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* タイムラインの調整 */
+        .timeline-container {
+            position: relative;
+            padding: 4px; /* paddingを少し増やして要素を離す */
+        }
+
+        /* 縦線 */
+        .timeline-container::before {
+            content: '';
+            display: block;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1px; /* 縦の細い線 */
+            height: 100%;
+            background-color: #d1d5db; /* gray-300 */
+        }
+
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- ヘッダーエリア -->
+        <header class="text-center mb-10 py-6 bg-white shadow-lg rounded-xl">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">
+                ✅ **点取り強化版！** 文化史 裏ワザ＆トラップ
+            </h1>
+            <p class="text-xl text-gray-600">**ゴロ合わせ**と**激似ワード対策**で一気に得点アップ！</p>
+        </header>
+
+        <!-- 💡 時代の流れ タイムラインセクション 💡 -->
+        <section id="timeline" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8 p-3 rounded-lg bg-yellow-100 shadow">
+                🚀 文化のムードがどう変わったか？
+            </h2>
+            <div class="flex flex-col sm:flex-row justify-between items-center relative p-4 bg-white rounded-xl shadow-2xl timeline-container">
+                <!-- タイムラインの線（sm以上で見せる） -->
+                <div class="hidden sm:block absolute top-1/2 left-0 right-0 h-1 bg-gray-300 transform -translate-y-1/2 mx-8"></div>
+
+                <!-- 桃山文化 -->
+                <div class="timeline-point text-center w-full sm:w-1/3 p-4 z-10 bg-white rounded-lg mb-4 sm:mb-0 border-4 border-yellow-500 shadow-md">
+                    <div class="w-12 h-12 mx-auto mb-2 bg-yellow-500 rounded-full flex items-center justify-center text-white text-2xl font-extrabold">1</div>
+                    <p class="font-bold text-xl text-yellow-700">桃山文化</p>
+                    <p class="text-sm text-gray-600 mt-1 font-semibold">【主役】権力者</p>
+                </div>
+
+                <!-- 矢印/区切り 1: モバイルで上下にパディングを大きく取る -->
+                <div class="hidden sm:block text-4xl text-gray-500 mx-4">➡️</div>
+                <div class="block sm:hidden text-4xl text-gray-500 py-4">⬇️</div> 
+
+                <!-- 江戸前期・中期 -->
+                <div class="timeline-point text-center w-full sm:w-1/3 p-4 z-10 bg-white rounded-lg mb-4 sm:mb-0 border-4 border-blue-500 shadow-md">
+                    <div class="w-12 h-12 mx-auto mb-2 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl font-extrabold">2</div>
+                    <p class="font-bold text-xl text-blue-700">江戸前期・中期</p>
+                    <p class="text-sm text-gray-600 mt-1 font-semibold">【主役】武士階級</p>
+                </div>
+                
+                <!-- 矢印/区切り 2: モバイルで上下にパディングを大きく取る -->
+                <div class="hidden sm:block text-4xl text-gray-500 mx-4">➡️</div>
+                <div class="block sm:hidden text-4xl text-gray-500 py-4">⬇️</div> 
+
+                <!-- 化政文化 -->
+                <div class="timeline-point text-center w-full sm:w-1/3 p-4 z-10 bg-white rounded-lg border-4 border-pink-500 shadow-md">
+                    <div class="w-12 h-12 mx-auto mb-2 bg-pink-500 rounded-full flex items-center justify-center text-white text-2xl font-extrabold">3</div>
+                    <p class="font-bold text-xl text-pink-700">化政文化</p>
+                    <p class="text-sm text-gray-600 mt-1 font-semibold">【主役】江戸の庶民</p>
+                </div>
+            </div>
+        </section>
+        <!-- 💡 タイムラインセクション 終わり 💡 -->
+
+        <!-- 💡 NEW: 裏ワザ＆トラップセクション (ゴロ合わせ強化) 💡 -->
+        <section id="mnemonics-traps" class="mb-12">
+            <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-8 p-3 rounded-lg bg-green-100 shadow-xl border-b-4 border-green-500">
+                🚨 大学受験に効く！暗記の裏ワザ（ゴロ合わせ）
+            </h2>
+            
+            <!-- ゴロ合わせカードのコンテナをグリッド化し、見やすく配置 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+
+                <!-- カード 1: 桃山文化 -->
+                <div class="p-6 bg-yellow-50 rounded-xl shadow-lg border-b-4 border-yellow-600 hover:shadow-2xl transition duration-300">
+                    <h4 class="text-xl font-extrabold text-yellow-800 mb-3 border-b-2 border-yellow-200 pb-1">① 桃山文化 - 豪快美術</h4>
+                    <div class="text-3xl font-black text-gray-900 mb-4">
+                        「モモでエーっと金箔！」
+                    </div>
+                    <p class="text-base text-gray-700 leading-relaxed pt-2 border-t border-yellow-300">
+                        覚える用語: <br>
+                        <span class="text-red-600">モモ</span> = 桃山文化<br>
+                        <span class="keyword-blue">エー</span> = 狩野永徳（人名）<br>
+                        <span class="text-red-600">金箔</span> = 金箔の障壁画（特徴）
+                    </p>
+                </div>
+
+                <!-- カード 2: 江戸前期 -->
+                <div class="p-6 bg-blue-50 rounded-xl shadow-lg border-b-4 border-blue-600 hover:shadow-2xl transition duration-300">
+                    <h4 class="text-xl font-extrabold text-blue-800 mb-3 border-b-2 border-blue-200 pb-1">② 江戸前期 - 上方文化</h4>
+                    <div class="text-3xl font-black text-gray-900 mb-4">
+                        「リンごを近所でさいかく」
+                    </div>
+                    <p class="text-base text-gray-700 leading-relaxed pt-2 border-t border-blue-300">
+                        覚える用語: <br>
+                        <span class="text-red-600">リン</span> = 琳派（尾形光琳など）<br>
+                        <span class="keyword-blue">近</span> = 近松門左衛門（浄瑠璃）<br>
+                        <span class="text-red-600">さ</span>いかく = 井原西鶴（浮世草子）
+                    </p>
+                </div>
+
+                <!-- カード 3: 化政文化 -->
+                <div class="p-6 bg-pink-50 rounded-xl shadow-lg border-b-4 border-pink-600 hover:shadow-2xl transition duration-300">
+                    <h4 class="text-xl font-extrabold text-pink-800 mb-3 border-b-2 border-pink-200 pb-1">③ 化政文化 - 江戸庶民</h4>
+                    <div class="text-3xl font-black text-gray-900 mb-4">
+                        「かほくとひとが笑った」
+                    </div>
+                    <p class="text-base text-gray-700 leading-relaxed pt-2 border-t border-pink-300">
+                        覚える用語: <br>
+                        <span class="text-red-600">か</span> = 化政文化<br>
+                        <span class="keyword-blue">ほく</span> = 葛飾北斎（浮世絵）<br>
+                        <span class="text-red-600">ひと</span> = 歌川広重（浮世絵）<br>
+                        <span class="keyword-red">笑</span>った = 滑稽本（十返舎一九など）
+                    </p>
+                </div>
+
+                <!-- カード 4: トラップ - 国学 -->
+                <div class="p-6 bg-red-100 rounded-xl shadow-lg border-b-4 border-red-700 md:col-span-2 lg:col-span-3 hover:shadow-2xl transition duration-300">
+                    <h4 class="text-xl font-extrabold text-red-800 mb-3 border-b-2 border-red-300 pb-1 flex items-center">
+                        <span class="mr-2 text-2xl">⚠️</span> 学問トラップ①: 国学
+                    </h4>
+                    <div class="text-3xl font-black text-gray-900 mb-4">
+                        「コジキはノリが好き！」
+                    </div>
+                    <p class="text-base text-gray-700 leading-relaxed pt-2 border-t border-red-300">
+                        覚える用語: <br>
+                        <span class="keyword-blue">コジキ</span> = 古事記伝（代表作）<br>
+                        <span class="text-red-600">ノリ</span> = 本居宣長（人名）<br>
+                        <span class="text-red-600">好き</span> = 国学（分野）
+                    </p>
+                </div>
+
+                <!-- カード 5: トラップ - 蘭学 -->
+                <div class="p-6 bg-purple-100 rounded-xl shadow-lg border-b-4 border-purple-700 md:col-span-2 lg:col-span-3 hover:shadow-2xl transition duration-300">
+                    <h4 class="text-xl font-extrabold text-purple-800 mb-3 border-b-2 border-purple-300 pb-1 flex items-center">
+                        <span class="mr-2 text-2xl">🧪</span> 学問トラップ②: 蘭学
+                    </h4>
+                    <div class="text-3xl font-black text-gray-900 mb-4">
+                        「ゲンパクがカイをランで作った」
+                    </div>
+                    <p class="text-base text-gray-700 leading-relaxed pt-2 border-t border-purple-300">
+                        覚える用語: <br>
+                        <span class="keyword-blue">ゲンパク</span> = 杉田玄白（人名）<br>
+                        <span class="text-red-600">カイ</span> = 解体新書（代表作）<br>
+                        <span class="keyword-red">ラン</span> = 蘭学（分野）
+                    </p>
+                </div>
+            </div>
+            
+            <!-- NEW: 追加で絶対に抑えるべきトラップセクション -->
+            <div class="p-6 bg-white rounded-xl shadow-lg border-l-8 border-yellow-700 mt-10">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-700 flex items-center">
+                    <span class="mr-2 text-3xl">🎯</span> 追加トラップ！マイナーに見えて出る重要用語
+                </h3>
+                
+                <h4 class="text-xl font-extrabold text-red-600 mb-2 mt-4 border-b border-gray-200 pb-1">
+                    1. 古文辞学（こぶんじがく）
+                </h4>
+                <p class="text-base text-gray-700 ml-2">
+                    **古学**から発展した学問。**荻生徂徠（おぎゅうそらい）**が創始し、「**古文辞**」という古い文体を重視。儒学を政治や社会の**制度論**として捉え直しました。
+                </p>
+
+                <h4 class="text-xl font-extrabold text-red-600 mb-2 mt-4 border-b border-gray-200 pb-1">
+                    2. 絵画の流派（住吉派・土佐派）
+                </h4>
+                <p class="text-base text-gray-700 ml-2">
+                    <span class="keyword-blue">狩野派</span>（水墨画、障壁画）が有名ですが、**大和絵**（日本の伝統的な画風）の流れを汲む<span class="keyword-red">土佐派</span>や<span class="keyword-red">住吉派</span>も幕府の御用絵師として活動していました。
+                </p>
+
+                <h4 class="text-xl font-extrabold text-red-600 mb-2 mt-4 border-b border-gray-200 pb-1">
+                    3. 蘭学の進展
+                </h4>
+                <p class="text-base text-gray-700 ml-2">
+                    <span class="keyword-blue">杉田玄白</span>の**『解体新書』**が有名ですが、化政文化期には**『蘭学事始』**で蘭学の苦労を記しました。また、**大槻玄沢（おおつき げんたく）**が**『蘭学階梯』**で蘭学入門書を著し、蘭学の普及に大きく貢献したことも抑えておきましょう。
+                </p>
+            </div>
+            <!-- 激似ワード比較表 (変更なし) -->
+            <div class="p-6 bg-white rounded-xl shadow-lg border-l-8 border-red-700 mt-10">
+                <h3 class="text-2xl font-bold mb-4 text-red-700 flex items-center">
+                    <span class="mr-2 text-3xl">⚔️</span> 激似ワード見分け方（試験のトラップ）
+                </h3>
+                <table class="w-full border-collapse border border-gray-300">
+                    <thead>
+                        <tr>
+                            <th class="bg-gray-200 p-2 text-lg">ワード</th>
+                            <th class="bg-gray-200 p-2 text-lg">時代</th>
+                            <th class="bg-gray-200 p-2 text-lg">特徴</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-2 font-bold text-red-800">浮世草子</td>
+                            <td class="p-2 text-blue-800">江戸前期</td>
+                            <td class="p-2">世間の風俗や**リアルな出来事**を描写。**井原西鶴**。</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-2 font-bold text-red-800">人情本 / 滑稽本</td>
+                            <td class="p-2 text-pink-800">化政文化（江戸後期）</td>
+                            <td class="p-2">庶民の**恋愛**（人情本）や**笑い**（滑稽本）がテーマ。</td>
+                        </tr>
+                        <tr class="border-b bg-gray-50">
+                            <td colspan="3" class="p-2 text-center font-bold text-lg text-gray-700">--- 絵画の画風 ---</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-2 font-bold text-red-800">狩野永徳（障壁画）</td>
+                            <td class="p-2 text-yellow-800">桃山文化</td>
+                            <td class="p-2">城のフスマなどに描く。**金箔**使用の**豪快**な画風。</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-2 font-bold text-red-800">尾形光琳（琳派）</td>
+                            <td class="p-2 text-blue-800">江戸前期</td>
+                            <td class="p-2">**金銀**を使うが、**装飾的**で洗練された優雅な画風。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- 💡 裏ワザ＆トラップセクション 終わり 💡 -->
+
+
+        <!-- 💡 歴史的背景セクション (変更なし) 💡 -->
+        <section id="historical-context" class="mb-12">
+            <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-8 p-3 rounded-lg bg-red-100 shadow-xl border-b-4 border-red-500">
+                💡 なぜ文化は変わる？ - 転換点の歴史的事件
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                
+                <!-- カード 1: 桃山文化の転換点 -->
+                <div class="history-card p-6 bg-white rounded-xl shadow-lg border-t-4 border-yellow-500">
+                    <h3 class="text-xl font-bold mb-3 text-yellow-700">1. 桃山文化の原動力</h3>
+                    <p class="text-lg font-bold text-gray-800 mb-2">事件：<span class="keyword-red">天下統一の達成</span></p>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-600">
+                        <li>**背景:** 戦国時代の混乱が終わり、織田信長・豊臣秀吉による<span class="keyword-red">中央集権化</span>が進む。</li>
+                        <li>**影響:** 権力者が**「自分の強さ」を誇示**するため、豪華絢爛な城（天守閣）や絵画（金箔）が求められた。</li>
+                        <li>**文化のムード:** 豪快、ダイナミック。</li>
+                    </ul>
+                </div>
+
+                <!-- カード 2: 江戸前期の転換点 -->
+                <div class="history-card p-6 bg-white rounded-xl shadow-lg border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold mb-3 text-blue-700">2. 江戸前期文化の土台</h3>
+                    <p class="text-lg font-bold text-gray-800 mb-2">事件：<span class="keyword-red">参勤交代・朱子学の採用</span></p>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-600">
+                        <li>**背景:** 徳川幕府が全国支配を確立し、武士の**秩序**と**倫理**を重視し始めた。</li>
+                        <li>**影響:** 武士の学問として<span class="keyword-red">朱子学</span>が奨励され、知的な文化（古学・国学）が発達。また、上方（京・大阪）の<span class="keyword-red">町人の経済力</span>が増し、彼らが文化を支え始める（近松、西鶴など）。</li>
+                        <li>**文化のムード:** 秩序、知的、上方の町人中心。</li>
+                    </ul>
+                </div>
+
+                <!-- カード 3: 化政文化の転換点 -->
+                <div class="history-card p-6 bg-white rounded-xl shadow-lg border-t-4 border-pink-500">
+                    <h3 class="text-xl font-bold mb-3 text-pink-700">3. 化政文化の爆発</h3>
+                    <p class="text-lg font-bold text-gray-800 mb-2">事件：<span class="keyword-red">田沼時代と寛政の改革の失敗</span></p>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-sm text-gray-600">
+                        <li>**背景:** 武士が貧しくなり、一方で<span class="keyword-red">江戸の町人文化</span>が成熟し、経済力・人口も圧倒的に優位に。</li>
+                        <li>**影響:** 厳しかった寛政の改革の反動や、庶民の生活の余裕から、政治批判やユーモア、娯楽（浮世絵、滑稽本）が爆発的に流行。**文化の中心が江戸へ**移動。</li>
+                        <li>**文化のムード:** 庶民的、ユーモア、娯楽性重視。</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </section>
+        <!-- 💡 歴史的背景セクション 終わり 💡 -->
+
+
+        <!-- 💡 ジャンル別比較テーブルセクション 💡 -->
+        <section id="comparison" class="mb-12 bg-white p-6 rounded-2xl shadow-2xl overflow-x-auto">
+            <h2 class="text-3xl font-extrabold text-center text-gray-800 mb-6 border-b-4 border-green-500 pb-2">
+                🔑 超重要！ジャンル別早見表
+            </h2>
+            
+            <table class="compare-table w-full border-collapse border border-gray-300 min-w-[700px]">
+                <thead>
+                    <tr>
+                        <th class="sticky left-0 bg-green-600 text-2xl font-black">ジャンル</th>
+                        <th class="bg-yellow-600">桃山文化 (豪快！💥)</th>
+                        <th class="bg-blue-600">江戸前期 (幕府安定👓)</th>
+                        <th class="bg-red-600">化政文化 (庶民サブカル🍿)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 建築 -->
+                    <tr class="hover:bg-green-50">
+                        <td class="font-bold text-xl sticky left-0 bg-gray-100 border-r border-gray-300">🏰 建築</td>
+                        <td>
+                            <span class="keyword-red">天守閣</span>を持つ豪華な城郭。<br>
+                            <span class="keyword-blue">伏見城</span> 
+                        </td>
+                        <td>
+                            <span class="keyword-red">書院造</span>＋<span class="keyword-red">数寄屋造</span>の融合。<br>
+                            <span class="keyword-blue">桂離宮</span>
+                        </td>
+                        <td>
+                            <span class="keyword-red">長屋</span>（庶民住居）や**大型劇場**。
+                        </td>
+                    </tr>
+                    <!-- 絵画 -->
+                    <tr class="hover:bg-green-50">
+                        <td class="font-bold text-xl sticky left-0 bg-gray-100 border-r border-gray-300">🖼️ 絵画</td>
+                        <td>
+                            <span class="keyword-red">障壁画</span>（ふすま・壁）。<br>
+                            特徴は<span class="keyword-red">金箔</span>！<br>
+                            <span class="keyword-blue">狩野永徳</span>
+                        </td>
+                        <td>
+                            <span class="keyword-red">琳派</span>（装飾的）。<br>
+                            <span class="keyword-blue">俵屋宗達</span>、<span class="keyword-blue">尾形光琳</span><br>
+                            **大和絵**の<span class="keyword-red">土佐派・住吉派</span>も。
+                        </td>
+                        <td>
+                            <span class="keyword-red">浮世絵</span>が**風景画**に進化！<br>
+                            <span class="keyword-blue">葛飾北斎</span>（富嶽三十六景）、<span class="keyword-blue">歌川広重</span>（東海道五十三次）
+                        </td>
+                    </tr>
+                    <!-- 文学 -->
+                    <tr class="hover:bg-green-50">
+                        <td class="font-bold text-xl sticky left-0 bg-gray-100 border-r border-gray-300">📖 文学</td>
+                        <td>
+                            <span class="keyword-red">御伽草子</span>（庶民向け短編）。
+                        </td>
+                        <td>
+                            <span class="keyword-red">浮世草子</span>（世のリアル描写）。<br>
+                            <span class="keyword-blue">井原西鶴</span>
+                        </td>
+                        <td>
+                            <span class="keyword-red">人情本</span>（恋愛）や<span class="keyword-red">滑稽本</span>（笑い）。<br>
+                            <span class="keyword-blue">為永春水</span>（人情本）
+                        </td>
+                    </tr>
+                    <!-- 学問 -->
+                    <tr class="hover:bg-green-50">
+                        <td class="font-bold text-xl sticky left-0 bg-gray-100 border-r border-gray-300">🧠 学問</td>
+                        <td>
+                            <span class="keyword-red">朱子学</span>がまだ未整備。
+                        </td>
+                        <td>
+                            **古学**（<span class="keyword-blue">山鹿素行</span>）<br>
+                            **国学**（<span class="keyword-blue">本居宣長</span>）<br>
+                            **古文辞学**（<span class="keyword-blue">荻生徂徠</span>）
+                        </td>
+                        <td>
+                            **蘭学**が実用的に発展。<br>
+                            <span class="keyword-blue">杉田玄白</span>、<span class="keyword-blue">大槻玄沢</span>などが活躍。
+                        </td>
+                    </tr>
+                    <!-- 芸能・生活 -->
+                    <tr class="hover:bg-green-50">
+                        <td class="font-bold text-xl sticky left-0 bg-gray-100 border-r border-gray-300">🎭 芸能・生活</td>
+                        <td>
+                            <span class="keyword-blue">千利休</span>が<span class="keyword-red">茶の湯</span>を完成。
+                        </td>
+                        <td>
+                            <span class="keyword-red">人形浄瑠璃</span>・<span class="keyword-red">歌舞伎</span>発展。<br>
+                            <span class="keyword-blue">近松門左衛門</span>
+                        </td>
+                        <td>
+                            歌舞伎で**奇抜な演出**。<br>
+                            庶民の<span class="keyword-red">旅行</span>がブーム。
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <!-- 💡 比較テーブルセクション 終わり 💡 -->
+
+
+        <!-- 文化セクションコンテナ (詳細情報) -->
+        <h2 class="text-3xl font-extrabold text-center text-gray-800 mb-6 border-b-4 border-gray-300 pb-2">
+                👇 詳細を時代別にチェック！
+            </h2>
+        <div class="space-y-12">
+
+            <!-- 1. 桃山文化 (安土桃山時代) -->
+            <section id="momoyama-section" class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="card-header-momoyama p-4 text-white">
+                    <h2 class="text-3xl font-bold flex items-center">
+                        <span class="mr-3">🏯</span> 桃山文化 - 豪快！ド派手！
+                    </h2>
+                    <p class="text-sm mt-1">【主役】権力者（信長・秀吉）</p>
+                </div>
+                <!-- タブボタン -->
+                <div class="flex border-b border-gray-200 bg-gray-100 p-2">
+                    <button class="tab-button active flex-1 py-2 px-4 text-gray-700 bg-white shadow-sm border-t border-l border-r border-gray-200" data-target="momoyama-art">🎨 建築・絵画</button>
+                    <button class="tab-button flex-1 py-2 px-4 text-gray-700 hover:bg-white" data-target="momoyama-others">🍵 文学・その他</button>
+                </div>
+                <!-- タブコンテンツ -->
+                <div class="p-6 pt-8">
+                    
+                    <div id="momoyama-art" class="tab-content active">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">🎨 建築・絵画</h3>
+                        <p class="text-lg mb-4">
+                            信長・秀吉の力が**「デカさ」と「金」**で表現されます。とにかくゴージャス！
+                        </p>
+                        <ul class="list-disc list-inside space-y-4 ml-4">
+                            <li>**建築**：<span class="keyword-red">天守閣</span>のあるデカい城！権力の象徴です。<br>
+                                <span class="keyword-blue">伏見城</span> 
+                            </li>
+                            <li>**絵画（障壁画）**：お城のふすまや壁の絵。
+                                <br>背景は<span class="keyword-red">金箔</span>でキンキラキン！力強い！<br>
+                                **重要人物:** <span class="keyword-blue">狩野永徳（かのう えいとく）</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="momoyama-others" class="tab-content">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">🍵 文学・その他</h3>
+                        <p class="text-lg mb-4">
+                            豪華さとは真逆の、静かな文化も発展しました。
+                        </p>
+                        <ul class="list-disc list-inside space-y-4 ml-4">
+                            <li>**茶の湯**：豪華さを否定し、**素朴な美しさ（侘び）**を追求。<br>
+                                **重要人物:** <span class="keyword-blue">千利休（せんの りきゅう）</span>が<span class="keyword-red">侘び茶</span>を完成させました。
+                            </li>
+                            <li>**文学**：<span class="keyword-red">御伽草子</span>（庶民向けの短い物語）が中心。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 2. 江戸前期・中期の文化 (安定と学問の時代) -->
+            <section id="edozentai-section" class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="card-header-edo p-4 text-white">
+                    <h2 class="text-3xl font-bold flex items-center">
+                        <span class="mr-3">📚</span> 江戸前期の文化 - 幕府安定と勉強ブーム
+                    </h2>
+                    <p class="text-sm mt-1">【主役】武士階級</p>
+                </div>
+                <!-- タブボタン -->
+                <div class="flex border-b border-gray-200 bg-gray-100 p-2">
+                    <button class="tab-button active flex-1 py-2 px-4 text-gray-700 bg-white shadow-sm border-t border-l border-r border-gray-200" data-target="edo-study">🧠 学問</button>
+                    <button class="tab-button flex-1 py-2 px-4 text-gray-700 hover:bg-white" data-target="edo-art">🖼️ 文学・芸能</button>
+                </div>
+                <!-- タブコンテンツ -->
+                <div class="p-6 pt-8">
+
+                    <div id="edo-study" class="tab-content active">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">🧠 学問（思想）</h3>
+                        <p class="text-lg mb-4">
+                            幕府の安定を支えるための学問と、それに疑問を持つ人たちが出てきます。
+                        </p>
+                        <ul class="list-disc list-inside space-y-4 ml-4">
+                            <li>**儒学**：<span class="keyword-red">朱子学</span>が幕府公認。</li>
+                            <li>**古学**：<span class="keyword-red">朱子学を批判</span>し、古い書物に戻ろうとする動き。<br>
+                                **重要人物:** <span class="keyword-blue">山鹿素行（やまが そこう）</span>、<span class="keyword-blue">伊藤仁斎（いとう じんさい）</span>
+                            </li>
+                            <li>**古文辞学**：古学から分派し、**荻生徂徠（おぎゅう そらい）**が創始。制度論として政治に役立てようとしました。</li>
+                            <li>**国学**：日本の古い歌・物語を研究し、<span class="keyword-red">日本独自の精神</span>を探求。<br>
+                                **重要人物:** <span class="keyword-blue">本居宣長（もとおり のりなが）</span> → **『古事記伝』**を完成。
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="edo-art" class="tab-content">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">🖼️ 文学・芸能</h3>
+                        <p class="text-lg mb-4">
+                            京や大阪（**上方**）の町人文化が栄えます。
+                        </p>
+                        <ul class="list-disc list-inside space-y-4 ml-4">
+                            <li>**絵画**：<span class="keyword-red">琳派</span>（金銀を用いた装飾的な画風）。<br>
+                                **重要人物:** <span class="keyword-blue">俵屋宗達</span>、<span class="keyword-blue">尾形光琳</span><br>
+                                また、**大和絵**の伝統を継ぐ<span class="keyword-red">土佐派・住吉派</span>も幕府の御用絵師として活躍。
+                            </li>
+                            <li>**文学**：<span class="keyword-red">浮世草子</span>（世の中のリアルな出来事を描く）。<br>
+                                **重要人物:** <span class="keyword-blue">井原西鶴（いはら さいかく）</span>
+                            </li>
+                            <li>**芸能**：<span class="keyword-red">人形浄瑠璃</span>・<span class="keyword-red">歌舞伎</span>が人気に！<br>
+                                **重要人物:** <span class="keyword-blue">近松門左衛門（ちかまつ もんざえもん）</span> → 浄瑠璃の作者。
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 3. 化政文化 (江戸後期) -->
+            <section id="kasei-section" class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="card-header-kasei p-4 text-white">
+                    <h2 class="text-3xl font-bold flex items-center">
+                        <span class="mr-3">😎</span> 化政文化 - 江戸っ子のサブカルが爆発！
+                    </h2>
+                    <p class="text-sm mt-1">【主役】江戸の町人（庶民）</p>
+                </div>
+                <!-- タブボタン -->
+                <div class="flex border-b border-gray-200 bg-gray-100 p-2">
+                    <button class="tab-button active flex-1 py-2 px-4 text-gray-700 bg-white shadow-sm border-t border-l border-r border-gray-200" data-target="kasei-art">🌊 浮世絵・芸能</button>
+                    <button class="tab-button flex-1 py-2 px-4 text-gray-700 hover:bg-white" data-target="kasei-literature">📖 文学・学問</button>
+                </div>
+                <!-- タブコンテンツ -->
+                <div class="p-6 pt-8">
+                    
+                    <div id="kasei-art" class="tab-content active">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">🌊 浮世絵・芸能</h3>
+                        <p class="text-lg mb-4">
+                            浮世絵は、役者や美人画から**風景画**という新しいジャンルへ！
+                        </p>
+                        <ul class="list-disc list-inside space-y-4 ml-4">
+                            <li>**浮世絵（風景画）**：
+                                <ul>
+                                    <li><span class="keyword-blue">葛飾北斎（かつしか ほくさい）</span> → <span class="keyword-red">『富嶽三十六景』</span>（有名な「あの波」！）
+                                        
+                                    </li>
+                                    <li><span class="keyword-blue">歌川広重（うたがわ ひろしげ）</span> → <span class="keyword-red">『東海道五十三次』</span>（旅の景色）</li>
+                                </ul>
+                            </li>
+                            <li>**歌舞伎**：ドロドロ怖い話や化け物など、**奇抜な演出**が流行。
+                                **重要人物:** <span class="keyword-blue">鶴屋南北（つるや なんぼく）</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="kasei-literature" class="tab-content">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">📖 文学・学問</h3>
+                        <p class="text-lg mb-4">
+                            小説も、江戸のリアルな恋や笑いを描いたものが売れまくり！
+                        </p>
+                        <ul class="list-disc list-inside space-y-4 ml-4">
+                            <li>**文学**：
+                                <ul>
+                                    <li><span class="keyword-red">人情本</span>（恋愛が中心）。<span class="keyword-blue">為永春水（ためなが はるき）</span></li>
+                                    <li><span class="keyword-red">滑稽本</span>（面白い話や風刺が中心）。</li>
+                                </ul>
+                            </li>
+                            <li>**学問（蘭学）**：**実用的な蘭学**（オランダ語で西洋の知識）が発展。<br>
+                                **重要人物:** <span class="keyword-blue">杉田玄白</span>などが活躍。**『蘭学事始』**を著し、**大槻玄沢**は**『蘭学階梯』**で普及に貢献。
+                            </li>
+                            <li>**その他**：庶民の間で<span class="keyword-red">お伊勢参り</span>などの**旅行**がブーム。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- まとめエリア -->
+            <section class="text-center py-8 bg-indigo-100 rounded-xl shadow-lg mt-12">
+                <h3 class="text-2xl font-extrabold text-indigo-800 mb-4">💯 文化史はこれでカンペキ！</h3>
+                <p class="text-base text-indigo-600 mt-4">ゴロ合わせとトラップ対策で、合格点を目指そう！</p>
+            </section>
+
+        </div>
+    </div>
+
+    <footer class="text-center text-sm text-gray-500 py-6 mt-10">
+        <p>© 日本史カルチャー・タイムトラベル。</p>
+    </footer>
+
+    <script>
+        // タブ切り替えのJavaScript
+        function setupTabs(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+
+            const buttons = section.querySelectorAll('.tab-button');
+            const contents = section.querySelectorAll('.tab-content');
+
+            buttons.forEach(button => {
+                // 初期状態でアクティブなタブがない場合は最初のタブをアクティブにする
+                if (!section.querySelector('.tab-button.active')) {
+                    buttons[0].classList.add('active', 'bg-white', 'shadow-sm', 'border-t', 'border-l', 'border-r', 'border-gray-200');
+                    contents[0].classList.add('active');
+                }
+
+                button.addEventListener('click', () => {
+                    const targetId = button.dataset.target;
+
+                    // すべてのボタンとコンテンツから active クラスを削除
+                    buttons.forEach(btn => btn.classList.remove('active', 'bg-white', 'shadow-sm', 'border-t', 'border-l', 'border-r', 'border-gray-200'));
+                    contents.forEach(content => content.classList.remove('active'));
+
+                    // クリックされたボタンと対応するコンテンツに active クラスを追加
+                    button.classList.add('active', 'bg-white', 'shadow-sm', 'border-t', 'border-l', 'border-r', 'border-gray-200');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        }
+
+        // 各文化セクションでタブ機能を初期化
+        setupTabs('momoyama-section');
+        setupTabs('edozentai-section');
+        setupTabs('kasei-section');
+    </script>
+
+</body>
+</html>
+
